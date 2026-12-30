@@ -1,0 +1,13 @@
+{
+  "assembly": "sSquSuc5.hap2",
+  "plus": [
+    {"seed2": 1.0, "joint": 3.0},
+    null,
+    {"seed2": 0.0, "joint": 2.0}
+  ],
+  "minus": [
+    {"seed2": 1.5, "joint": 2.5},
+    null,
+    {"seed2": -1.0, "joint": 0.0}
+  ]
+}

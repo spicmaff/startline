@@ -1,0 +1,169 @@
+{
+  "assemblies": {
+    "ASM119413v2": {
+      "development": {
+        "u0": {
+          "ap": 0.06546254814584376,
+          "q": 0.3617128347266178
+        },
+        "v2": {
+          "ap": 0.06653440958087749,
+          "q": 0.37904980876443406
+        },
+        "v21": {
+          "ap": 0.06653440958087749,
+          "q": 0.37904980876443406
+        }
+      },
+      "intervals_per_strand": 257989,
+      "main": {
+        "gzip_sha256": "1375ab067dc9809d6ae2a5dbfb7a4548d60aaca78f8ebc29da7221d393ffd0b8",
+        "model": "CNN",
+        "size_bytes": 116677965,
+        "text_sha256": "8ba1409bcd7f200e841ac68dae43ea8193f13410ff4cd4ba100a476e881e3400"
+      },
+      "name": "California two-spot octopus",
+      "reserve": {
+        "gzip_sha256": "1375ab067dc9809d6ae2a5dbfb7a4548d60aaca78f8ebc29da7221d393ffd0b8",
+        "model": "CNN",
+        "size_bytes": 116677965,
+        "text_sha256": "8ba1409bcd7f200e841ac68dae43ea8193f13410ff4cd4ba100a476e881e3400"
+      },
+      "rows": 416885800,
+      "template_sha256": "9bf280a37ed1bd51d83a7c692dbc781692ffa23d12b8220caed9b22ad5e30ed7"
+    },
+    "Ofas_2.0": {
+      "development": {
+        "u0": {
+          "ap": 0.17544662120399956,
+          "q": 0.417564655619431
+        },
+        "v2": {
+          "ap": 0.17621859432508288,
+          "q": 0.4220985018667144
+        },
+        "v21": {
+          "ap": 0.17621859432508288,
+          "q": 0.4220985018667144
+        }
+      },
+      "intervals_per_strand": 143030,
+      "main": {
+        "gzip_sha256": "ed425b487b0bffe17f707d1c73da1a5057069fa881af7b25c44f3692a7c1f88c",
+        "model": "bag",
+        "size_bytes": 104140611,
+        "text_sha256": "b5c6dac2cbbc4a46ace775647ee9070ed110e5c696f0932d5febe144ac475606"
+      },
+      "name": "Large milkweed bug",
+      "reserve": {
+        "gzip_sha256": "ed425b487b0bffe17f707d1c73da1a5057069fa881af7b25c44f3692a7c1f88c",
+        "model": "bag",
+        "size_bytes": 104140611,
+        "text_sha256": "b5c6dac2cbbc4a46ace775647ee9070ed110e5c696f0932d5febe144ac475606"
+      },
+      "rows": 328090834,
+      "template_sha256": "645300e6785f57e6214a08d9b4d51eb71de54fa1657db0304b165de4b35b95d1"
+    },
+    "cgigas_uk_roslin_v1": {
+      "development": {
+        "u0": {
+          "ap": 0.03686633045572955,
+          "q": 0.3243366894501586
+        },
+        "v2": {
+          "ap": 0.036976418370056455,
+          "q": 0.327807087698629
+        },
+        "v21": {
+          "ap": 0.036976418370056455,
+          "q": 0.327807087698629
+        }
+      },
+      "intervals_per_strand": 122346,
+      "main": {
+        "gzip_sha256": "d05bb63f2a58da9c45161c35e1e5def9182866f8f522c3aab36256ac5173dce7",
+        "model": "bag",
+        "size_bytes": 91047707,
+        "text_sha256": "e9e586082a413c6a64b415afea4c5395298fc0e9493d537e5d3f26ba4eefcbb4"
+      },
+      "name": "Pacific oyster",
+      "reserve": {
+        "gzip_sha256": "d05bb63f2a58da9c45161c35e1e5def9182866f8f522c3aab36256ac5173dce7",
+        "model": "bag",
+        "size_bytes": 91047707,
+        "text_sha256": "e9e586082a413c6a64b415afea4c5395298fc0e9493d537e5d3f26ba4eefcbb4"
+      },
+      "rows": 198420888,
+      "template_sha256": "ca068480128a172ed9d11662010cb76cffe88706625792369919e1491d5ebf04"
+    },
+    "ilPloInte3.2": {
+      "development": {
+        "u0": {
+          "ap": 0.20042790107764044,
+          "q": 0.4355319475020514
+        },
+        "v2": {
+          "ap": 0.22661011711441711,
+          "q": 0.4520938144649541
+        },
+        "v21": {
+          "ap": 0.22661011711441711,
+          "q": 0.4520938144649541
+        }
+      },
+      "intervals_per_strand": 33717,
+      "main": {
+        "gzip_sha256": "be790c85eb4cea1712aa82cd4802d77385d80398a86021b79e57e2561340c34e",
+        "model": "deep",
+        "size_bytes": 57454627,
+        "text_sha256": "96a460d44fb5e14cf513b659b7ae05ef8db319b7a231da593f9062a73ffa7b75"
+      },
+      "name": "Indianmeal moth",
+      "reserve": {
+        "gzip_sha256": "be790c85eb4cea1712aa82cd4802d77385d80398a86021b79e57e2561340c34e",
+        "model": "deep",
+        "size_bytes": 57454627,
+        "text_sha256": "96a460d44fb5e14cf513b659b7ae05ef8db319b7a231da593f9062a73ffa7b75"
+      },
+      "rows": 113971908,
+      "template_sha256": "5aa8154edd5d4c91aac972745f53f95fb7d51e68859c7c42d7b189f75b7c5150"
+    },
+    "sSquSuc5.hap2": {
+      "development": {
+        "u0": {
+          "ap": 0.10755147283129687,
+          "q": 0.36603352599613787
+        },
+        "v2": {
+          "ap": 0.10960155026324195,
+          "q": 0.3753583997761318
+        },
+        "v21": {
+          "ap": 0.16425904134793584,
+          "q": 0.41163791588094345
+        }
+      },
+      "intervals_per_strand": 55539,
+      "main": {
+        "gzip_sha256": "8aa60967d5e45d9afa1c6ac786d7a3722d89a53d96b4fcb842c8302842484fa0",
+        "model": "deep",
+        "size_bytes": 121259640,
+        "text_sha256": "e1b2e70cb5d54620b4a96a9da7afaa9461792c83eebabde66b373bcef643c4e6"
+      },
+      "name": "Pacific spiny dogfish",
+      "reserve": {
+        "gzip_sha256": "094c06748c91404a36862d80dc267eba96ef3b23739373469a40c3547d161e51",
+        "model": "bag",
+        "size_bytes": 120385175,
+        "text_sha256": "ff11b52307ebd9292d90a65ffeeda0226e6419cc6825fdece717eb601d71441e"
+      },
+      "rows": 344993974,
+      "template_sha256": "35e469753b10cdb4c8b1ab6785209e7932b08014c723d03ef1b76e3158872d6e"
+    }
+  },
+  "concept_doi": "10.5281/zenodo.22285753",
+  "metrics_scope": "Reused public training holdouts. Exploratory only.",
+  "release": "2.1",
+  "schema": 1,
+  "version_doi": "10.5281/zenodo.22285754"
+}

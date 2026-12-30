@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="264" viewBox="0 0 1200 264" role="img" aria-labelledby="title description">
+  <title id="title">EPIC Unified · v2.1</title>
+  <desc id="description">Five assemblies. A pair of stylized signal tracks illustrates the two strands. The drawing contains no measurements.</desc>
+  <defs>
+    <linearGradient id="night">
+      <stop stop-color="#08172c"/><stop offset="1" stop-color="#0e2e43"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="30" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V30" fill="none" stroke="#285165"/>
+    </pattern>
+    <linearGradient id="up" x2="0" y2="100%">
+      <stop stop-color="#70f6d4"/><stop offset="1" stop-color="#70f6d4" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="down" x2="0" y2="100%">
+      <stop stop-color="#ffac84" stop-opacity=".07"/><stop offset="1" stop-color="#ffac84"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="264" rx="20" fill="url(#night)"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <text x="54" y="58" fill="#70f6d4" font-size="16" letter-spacing="3.2" font-weight="bold">REFERENCE  /  V2.1</text>
+    <text x="49" y="142" fill="#f3f8ff" font-weight="bold" font-size="68" letter-spacing="-2.6">EPIC Unified</text>
+    <text x="54" y="197" fill="#bfd2e5" font-size="22">Transcription initiation · five assemblies</text>
+    <rect x="595" y="32" width="561" height="201" fill="url(#grid)" opacity=".75"/>
+    <text x="554" y="99" fill="#70f6d4" font-size="26">+</text>
+    <text x="554" y="182" fill="#ffac84" font-size="26">−</text>
+  </g>
+  <path d="M595 132H1156" stroke="#94bfcd" stroke-width="1.5"/>
+  <g stroke-width="2.6" stroke-linejoin="round">
+    <path d="M596 126l18 -3 9 2 14 -9 11 8 18 -1 6 -16 8 12 6 -38 7 28 5 -61 8 66 8 -11 9 21 24 -3 10 4 20 -11 6 8 12 -3 7 4 19 -1 14 -10 8 7 13 -34 5 10 7 -55 6 48 9 9 6 -13 7 30 7 -17 6 23 14 2 7 -9 9 8 27 -3 12 6 10 -5 11 3 19 -3 11 3 6 -19 6 12 8 -9 10 13 9 -3 10 3 15 -2 9 -11 10 12 12 2 14 -3 9 3H1155V126Z" fill="url(#up)" stroke="#70f6d4"/>
+    <path d="M596 139L620 141 642 147 654 141 682 144 702 140 715 160 722 153 731 163 740 143 755 148 761 170 766 164 774 216 782 155 790 166 798 147 825 141 842 147 858 143 880 149 897 140 915 143 931 162 937 155 942 182 949 157 957 221 965 165 974 187 981 154 995 163 1002 145 1016 149 1032 142 1049 147 1062 141 1070 158 1079 150 1090 168 1104 149 1114 153 1124 141 1140 145 1155 139Z" fill="url(#down)" stroke="#ffac84"/>
+  </g>
+</svg>

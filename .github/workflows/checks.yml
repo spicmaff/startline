@@ -1,0 +1,27 @@
+name: Reference checks
+
+"on": [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python: ["3.10", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run offline tests
+        run: |
+          python -B -m unittest discover -v
+          python -B -m epic_unified demo
+          python -B -m epic_unified score examples/mini.json
+          python -B tools/check_repo.py

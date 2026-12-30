@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "epic-unified"
+version = "2.1.0"
+description = "Offline reference for ranking, scoring and auditing EPIC Unified outputs"
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+epic-unified = "epic_unified.__main__:main"
+
+[tool.setuptools]
+packages = ["epic_unified"]
+
+[tool.setuptools.package-data]
+epic_unified = ["release.json"]

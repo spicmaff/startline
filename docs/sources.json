@@ -1,0 +1,163 @@
+{
+  "release_sha256": "7a726298695b6926d90a699d1c2596a6888bc29c1a983ed83801ca4f95e829e1",
+  "schema": 1,
+  "sources": {
+    "external/model.py": {
+      "included": false,
+      "origin": "v2 dependency manifest",
+      "sha256": "60ee31dcb5cea3e81a11e24198e5afd59ad5d3b7eb8b2f2deebfdc9d3de2129c"
+    },
+    "external/scorer.py": {
+      "included": false,
+      "origin": "v2 dependency manifest",
+      "sha256": "6f80ffe702f212947f3e623724e454945c80dbf8a50d2e0b01cf809735ec5dfd"
+    },
+    "v1/audit_held.py": {
+      "sha256": "0589c5d0cbdc6c035f9f70f19e2fa62009b7887a9bd296be16f0a91c0eee60f5"
+    },
+    "v1/export.py": {
+      "sha256": "abfa5dec04721810226e44f6e51ccb1b1863598e1cb4a230e93a0a4dcb4b7596"
+    },
+    "v1/metrics.py": {
+      "sha256": "906484fdbbbc16beaa2fcf0d6f9c65460246ac8325b0096b8c1da2d85fe35daf"
+    },
+    "v1/net.py": {
+      "sha256": "db132ce882751838385154a49310f0fda0c72e656c3fde02359988da7e489d37"
+    },
+    "v1/panels.py": {
+      "sha256": "dbcffe6c5c5de30dc5444d08471cd562f2c264ed46bdc21450971d59b515f47f"
+    },
+    "v1/train.py": {
+      "sha256": "a45ee352287b36a80933210b32695de1931940013705a5c329f2b5d60ef5adf0"
+    },
+    "v1/unified.py": {
+      "sha256": "1974340dfc294a670c2793bd20a118950f9d2b62ff34e52d812a89e6cb419575"
+    },
+    "v2.1/TABLE.tsv": {
+      "sha256": "09e451158c979c47ec4237e45fcaa27e79ff08953ab14033efcb81caca0b91c7"
+    },
+    "v2.1/evaluate21.py": {
+      "sha256": "9b637979b9a0c0df4c6d6ce4ea3bb48d8e9391b1f70be8365c4d01f04340bc11"
+    },
+    "v2.1/export21.py": {
+      "sha256": "db81b6d4f313a260cfc0062367556e491fb1bfbb1ecbc31894461dd8a2df134d"
+    },
+    "v2.1/infer21.py": {
+      "sha256": "108b3fe308130a21d88a28b0fa1283452e47b9897ce4b33a4faa239b9e4efa48"
+    },
+    "v2/data_v2_r2.py": {
+      "sha256": "15fe208adbeb834276b6b873b1a407f23ebbf762e6aa13f6036376de7a05b7cf"
+    },
+    "v2/decision.py": {
+      "excerpt": "research/decision.py",
+      "excerpt_sha256": "6891ffcde75c049724333abc366df475cd28ff169a879f78897324d96e8ad209",
+      "sha256": "31d611a86b15e21fe8d0cc58538794fdfbfbdc5336858679d95d4fcf09c11c3d",
+      "symbols": [
+        {
+          "lines": [
+            4,
+            6
+          ],
+          "symbol": "order"
+        },
+        {
+          "lines": [
+            7,
+            20
+          ],
+          "symbol": "decide"
+        }
+      ]
+    },
+    "v2/deep.py": {
+      "excerpt": "research/deep.py",
+      "excerpt_sha256": "57abcb5101756396a16961995b406a6f3216703064f8d331145f003f4afe4888",
+      "sha256": "8a21e08bfa5dd520f4c0fbc770aa111d4f36d8af874ea7adbb74371b0dbdaff3",
+      "symbols": [
+        {
+          "lines": [
+            20,
+            45
+          ],
+          "symbol": "Joint"
+        },
+        {
+          "lines": [
+            46,
+            57
+          ],
+          "symbol": "loss"
+        },
+        {
+          "lines": [
+            124,
+            129
+          ],
+          "symbol": "deploy"
+        }
+      ]
+    },
+    "v2/dense.py": {
+      "sha256": "978c90a8e1c69124dd860e5084dac5d08eaf01fac2cb2cf206e1defae7935efa"
+    },
+    "v2/judge.py": {
+      "excerpt": "research/judge.py",
+      "excerpt_sha256": "e63abd2a1c77bc7f735d8cb24992d05e32ff8035e8bcadb8d1d65ff38d70c228",
+      "sha256": "988c8495c54ae4c7e2b20eb97f3b0c13920b89a8c38a682e105e1483b289b385",
+      "symbols": [
+        {
+          "lines": [
+            7,
+            19
+          ],
+          "symbol": "pack"
+        },
+        {
+          "lines": [
+            20,
+            21
+          ],
+          "symbol": "level"
+        }
+      ]
+    },
+    "v2/oof.py": {
+      "excerpt": "research/oof.py",
+      "excerpt_sha256": "3ab2ff75d52a8dc6bd1666949eaf4f774168e683e8e0344283b6750df1184c2c",
+      "sha256": "fa74dcf02663e17c9e0d205fafb71094264d6a5b9ab4690443aff52ce4b7ee75",
+      "symbols": [
+        {
+          "lines": [
+            30,
+            35
+          ],
+          "symbol": "extra"
+        }
+      ]
+    },
+    "v2/panels_r2.py": {
+      "sha256": "c446fe6680ee18920571cb930d4d30b5eef2ba231d5dd141b1b94fe0a19ee794"
+    },
+    "v2/scores.py": {
+      "excerpt": "research/scores.py",
+      "excerpt_sha256": "6e41ca56c5350e5eaf716c19bcedf41001df4d33ecb165ecaff954ccd43982db",
+      "sha256": "c763975590e35e639624fc3f183b0bcd95086d43ce00d5c505d025b2e0ab5e5f",
+      "symbols": [
+        {
+          "lines": [
+            26,
+            27
+          ],
+          "symbol": "basic"
+        },
+        {
+          "lines": [
+            28,
+            37
+          ],
+          "symbol": "views"
+        }
+      ]
+    }
+  }
+}

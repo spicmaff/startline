@@ -1,0 +1,108 @@
+"""Static release checks. Run with Python 3.10+ in a clean source tree."""
+
+import ast
+import hashlib
+import json
+from pathlib import Path
+import re
+from xml.etree import ElementTree
+
+ROOT = Path(__file__).resolve().parents[1]
+FILES = frozenset("""
+.gitattributes
+.github/workflows/checks.yml
+.gitignore
+NOTICE.md
+README.md
+README.ru.md
+docs/banner.svg
+docs/method.md
+docs/reproduce.md
+docs/sources.json
+epic_unified/__init__.py
+epic_unified/__main__.py
+epic_unified/integrity.py
+epic_unified/metrics.py
+epic_unified/ranking.py
+epic_unified/release.json
+epic_unified/replay.py
+examples/mini.json
+examples/strands.json
+pyproject.toml
+research/README.md
+research/decision.py
+research/deep.py
+research/judge.py
+research/oof.py
+research/scores.py
+tests/__init__.py
+tests/test_reference.py
+tests/test_replay.py
+tools/check_repo.py
+""".split())
+
+
+def require(test, message):
+    if not test:
+        raise ValueError(message)
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def check_file(name):
+    p = ROOT / name
+    require(not p.is_symlink() and p.resolve() == p and p.is_file(), name)
+    data = p.read_bytes()
+    require(len(data) < 256_000 and b"\0" not in data and b"\r" not in data, name)
+    require(not data or data.endswith(b"\n"), name + " missing LF")
+    body = data.decode("utf-8")
+    require(not re.search(r"[ \t]+$", body, flags=re.M), name + " trailing spaces")
+    require(not re.search(r"(?i)(?:/home/[\w.-]+/|[A-Z]:\\Users\\|-----BEGIN [\w ]*PRIVATE KEY|github_pat_[\w]{20,}|gh[pousr]_[\w]{20,}|sk-[\w-]{25,})", body), name)
+    if name.endswith(".py"):
+        ast.parse(body, filename=name)
+    if name.endswith(".json"):
+        json.loads(body)
+    if name.endswith(".md"):
+        for link in re.findall(r"\]\(([^)]+)\)", body):
+            if link.startswith("https://"):
+                continue
+            target = (p.parent / link.split("#", 1)[0]).resolve()
+            require(target.is_relative_to(ROOT) and target.relative_to(ROOT).as_posix() in FILES, link)
+    if name.endswith(".svg"):
+        svg = ElementTree.fromstring(body)
+        for node in svg.iter():
+            require(node.tag.split("}")[-1] in {"svg", "title", "desc", "defs", "linearGradient",
+                    "stop", "pattern", "path", "g", "rect", "text"}, node.tag)
+            require(all("href" not in k and not k.startswith("on") for k in node.attrib), name)
+
+
+def check():
+    for name in sorted(FILES):
+        check_file(name)
+    sources = json.loads((ROOT / "docs/sources.json").read_text(encoding="utf-8"))
+    for ref, rec in sources["sources"].items():
+        require(re.fullmatch(r"[a-f0-9]{64}", rec["sha256"]), ref)
+        if "excerpt" in rec:
+            require(rec["excerpt"] in FILES, ref)
+            require(digest(ROOT / rec["excerpt"]) == rec["excerpt_sha256"], ref)
+    record = ROOT / "epic_unified/release.json"
+    require(digest(record) == sources["release_sha256"], "release digest")
+    assemblies = json.loads(record.read_text(encoding="utf-8"))["assemblies"]
+    for doc in ("README.md", "README.ru.md"):
+        text = (ROOT / doc).read_text(encoding="utf-8")
+        for key, row in assemblies.items():
+            a = row["development"]["v21"]
+            u = row["development"]["u0"]
+            model = row["main"]["model"]
+            label = "CNN" if model == "CNN" else model.title()
+            cells = [f"`{key}`", label]
+            for metric in ("ap", "q"):
+                cells += [f"{a[metric]:.6f}", f"{a[metric] - u[metric]:+.6f}"]
+            require(text.count("| " + " | ".join(cells) + " |") == 1, doc + " " + key)
+    print(f"PASS: {len(FILES)} files, local links, source digests, release manifest and both result tables")
+
+
+if __name__ == "__main__":
+    check()
