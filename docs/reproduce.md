@@ -1,4 +1,4 @@
-# Reproducing the checks
+# Reproducing the Startline checks
 
 [Project home](../README.md) · [Method](method.md) · [Sources](sources.json)
 
@@ -10,15 +10,23 @@ required. Start in the repository root.
 
 ```sh
 python -m unittest discover -v
-python -m epic_unified --version
-python -m epic_unified demo
-python -m epic_unified manifest
+python -m startline --version
+python -m startline demo
+python -m startline manifest
 python tools/check_repo.py
 ```
 
-The version is `2.1.0`. The demo writes a temporary gzip, reads it back
+The tools report `2.1.1`. The model selection remains v2.1. The demo
+writes a temporary gzip, reads it back
 and removes it on exit. Its data is synthetic. A successful format check
 without an expected digest reports `release_match: false`.
+
+### Command names
+
+From a checkout, use `python -m startline`. After installation, the
+`startline` command provides the same interface. The package keeps its
+original distribution name `epic-unified`, and the `epic_unified` module
+continues to support existing scripts and the separate replay command.
 
 ## 2. Trace the six-row fixture
 
@@ -62,7 +70,7 @@ are preserved and cause an error.
 
 ```sh
 python -m epic_unified.replay examples/strands.json --output sample.txt.gz
-python -m epic_unified check sample.txt.gz --rows 6
+python -m startline check sample.txt.gz --rows 6
 ```
 
 Each line contains seven ASCII characters and one LF. The uncompressed
@@ -73,7 +81,7 @@ versions can affect the gzip digest even if plaintext matches.
 ## 3. Evaluate a separate fixture
 
 ```sh
-python -m epic_unified score examples/mini.json
+python -m startline score examples/mini.json
 ```
 
 The [score fixture](../examples/mini.json) pairs nonnegative integer
@@ -93,8 +101,8 @@ The assembly keys, role-specific hashes, sizes and row counts are in
 [release.json](../epic_unified/release.json).
 
 ```sh
-python -m epic_unified verify --role main /path/to/main
-python -m epic_unified verify --role reserve /path/to/reserve
+python -m startline verify --role main /path/to/main
+python -m startline verify --role reserve /path/to/reserve
 ```
 
 The verifier reads bounded chunks and checks gzip integrity, the

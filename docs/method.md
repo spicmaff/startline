@@ -1,4 +1,6 @@
-# EPIC — Sequence-based prediction of transcription initiation
+# Startline · Predicting transcription initiation in EPIC
+
+[Project home](../README.md) · [Reproduction guide](reproduce.md) · [Source hashes](sources.json)
 
 ## Overview
 

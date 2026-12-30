@@ -9,6 +9,8 @@
 !/docs/
 !/docs/*.md
 !/docs/banner.svg
+!/docs/mark.svg
+!/startline.py
 !/docs/sources.json
 !/epic_unified/
 !/epic_unified/*.py

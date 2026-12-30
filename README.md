@@ -1,35 +1,29 @@
-![EPIC Unified v2.1 — transcription initiation across five assemblies](docs/banner.svg)
+# ![Startline · EPIC 2.1](docs/banner.svg)
 
-# EPIC Unified
+[Русский](README.ru.md)  ·  [Method](docs/method.md)  ·  [Reproduce the checks](docs/reproduce.md)  ·  [Source files](research/README.md)
 
-[Русский](README.ru.md) · [Method](docs/method.md) · [Reproduction guide](docs/reproduce.md) · [Source map](docs/sources.json) · [Attribution](NOTICE.md)
+**Where does transcription begin?** For the EPIC challenge, we ranked potential start sites on both DNA strands across five genomes. Startline shows how we combined model scores, handled ties and checked the final files.
 
-**What changed in v2.1?** The shark assembly moved from Bag to Deep.
-The other four output streams match v2 byte for byte. The primary set
-covers **1,402,363,404 rows** across five assemblies.
+## Try six positions
 
-This repository documents the selected method and provides a small,
-offline implementation of component mixing, ranking, quantization,
-metrics and release checks. The runnable examples use invented numbers.
-The competition data, fitted models and prediction files stay outside Git.
-
-## Try it in a minute
-
-Run from the root with Python 3.10 or later. The reference commands use
-only the standard library.
+Run from the repository root with **Python 3.10+**. The examples work offline with the standard library.
 
 ```sh
-python -m epic_unified demo
-python -m epic_unified.replay examples/strands.json
-python -m epic_unified score examples/mini.json
-python -m unittest discover -v
+python -m startline demo
+python -m startline score examples/mini.json
 ```
 
-The six-row **score** example gives AP = 0.916667 and Q = 1.0.
-These numbers check the arithmetic on a toy problem. The table below
-uses the historical development results.
+The [score example](examples/mini.json) has three positive observations. Two scores tie, so they enter the precision calculation together. The expected results are **AP = 0.916667** and **Q = 1.0**. These six synthetic rows let you check the arithmetic by hand.
 
-## What the public training holdouts show
+[Walk through the two strands](docs/reproduce.md) · [See the ranking code](epic_unified/ranking.py) · [Check a gzip file](epic_unified/integrity.py)
+
+## What changed in v2.1
+
+For the shark genome, we switched from Bag to Deep. The four other prediction files are byte-for-byte identical to v2. Together the five files contain **1,402,363,404 rows**.
+
+### Results on public training holdouts
+
+The table compares the selected models with **U0**, our internal depth readout. AP measures detection. Q measures how well predictions rank positive counts. Higher is better for both.
 
 | Assembly | v2.1 | AP | Δ AP vs U0 | Q | Δ Q vs U0 |
 |:---|:---|---:|---:|---:|---:|
@@ -39,33 +33,23 @@ uses the historical development results.
 | `Ofas_2.0` | Bag | 0.176219 | +0.000772 | 0.422099 | +0.004534 |
 | `sSquSuc5.hap2` | Deep | 0.164259 | +0.056708 | 0.411638 | +0.045604 |
 
-**Interpretation.** U0 is the internal depth readout. Both metrics rose
-on all five reused holdouts. The smallest AP change was +0.000110 for
-oyster. The records influenced model selection. An independent comparison
-with the official EPIC baseline remains open.
+The largest AP gain was on shark (**+0.056708**), the smallest on oyster (**+0.000110**). We calculated the differences before rounding. The [release record](epic_unified/release.json) includes the underlying values.
 
-AP measures detection across all evaluated rows. Q measures how well
-the model orders positive counts. Higher is better for each metric.
-Differences use unrounded numbers from the [release record](epic_unified/release.json).
+> We used these same records to select the models. Performance against the official EPIC baseline on hidden data remains unknown.
 
-## Follow one result
+## What you can reproduce
 
-1. [Two synthetic strands](examples/strands.json) provide paired component scores.
-2. [Replay](epic_unified/replay.py) selects the assembly recipe and combines the components.
-3. [Ranking](epic_unified/ranking.py) breaks ties by source order, skips masked positions and produces five-decimal scores.
-4. [Integrity checks](epic_unified/integrity.py) validate the stream, row count and optional digest.
-5. [Evaluation](epic_unified/metrics.py) groups equal scores for AP and computes Q on positive rows.
+- **Combine and rank scores** with the [synthetic strand example](examples/strands.json).
+- **Check a release** against the recorded file names, row counts and SHA-256 digests using the [verification guide](docs/reproduce.md).
+- **Trace the method** through [selected historical definitions](research/README.md) and their [source hashes](docs/sources.json).
 
-## Release boundary
+The competition data, fitted weights and full training pipeline are outside this repository. A complete rebuild of the competition submission requires those materials. See [sources and permissions](NOTICE.md).
 
-| Task | Available here |
-|:---|:---|
-| Run synthetic examples and tests | Yes, offline |
-| Verify an authorized copy of a release | Yes, using the [manifest](epic_unified/release.json) |
-| Inspect historical method code | [Selected, traceable excerpts](research/README.md) |
-| Train and rebuild the full submission from this checkout | No. External inputs and the complete training environment are absent |
-| Establish an official score | Requires evaluation by the organizers |
+## Run the checks
 
-For the exact input contract, expected outputs and limitations, see
-[Reproducing the checks](docs/reproduce.md). For external sources and
-redistribution boundaries, read the [notice](NOTICE.md).
+```sh
+python -m unittest discover -v
+python tools/check_repo.py
+```
+
+The Python module `epic_unified` and the installed command `epic-unified` remain available for existing scripts.

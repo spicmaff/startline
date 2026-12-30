@@ -1,3 +1,3 @@
-"""Portable reference tools for EPIC Unified, release 2.1."""
+"""Startline tools for the EPIC Unified 2.1 release."""
 
-__version__ = "2.1.0"
+__version__ = "2.1.1"

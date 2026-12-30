@@ -1,4 +1,4 @@
-"""Audit and evaluate EPIC Unified scores. For component replay use python -m epic_unified.replay."""
+"""Startline checks and scores EPIC transcription initiation predictions. For component replay use python -m epic_unified.replay."""
 
 import argparse
 import gzip
@@ -27,13 +27,13 @@ def demo():
             "metrics": evaluate(counts, [v / 100000 for v in levels])}
 
 
-def main(argv=None):
-    cli = argparse.ArgumentParser(prog="epic-unified", description=__doc__)
+def main(argv=None, *, prog="epic-unified"):
+    cli = argparse.ArgumentParser(prog=prog, description=__doc__)
     cli.add_argument("--version", action="version", version=__version__)
     sub = cli.add_subparsers(dest="cmd", required=True)
     sub.add_parser("demo", help="run a six-row synthetic example")
     sub.add_parser("manifest", help="show the frozen five-assembly record")
-    check = sub.add_parser("check", help="stream one canonical Unified gzip")
+    check = sub.add_parser("check", help="stream one canonical EPIC gzip")
     check.add_argument("path", type=Path)
     check.add_argument("--rows", type=int, required=True)
     check.add_argument("--sha256")

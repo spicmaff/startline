@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128" role="img" aria-labelledby="name">
+   <title id="name">Startline</title>
+   <rect width="128" height="128" rx="29" fill="#101b2c"/>
+   <g transform="translate(19 19)"><g fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M13 44H32L45 16H76M65 6L76 16L65 26" stroke="#90efcd"/>
+     <path d="M77 46H58L45 74H14M25 64L14 74L25 84" stroke="#ff966f"/>
+   </g></g>
+ </svg>

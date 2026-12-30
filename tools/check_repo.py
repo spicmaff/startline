@@ -16,6 +16,7 @@ NOTICE.md
 README.md
 README.ru.md
 docs/banner.svg
+docs/mark.svg
 docs/method.md
 docs/reproduce.md
 docs/sources.json
@@ -35,7 +36,9 @@ research/deep.py
 research/judge.py
 research/oof.py
 research/scores.py
+startline.py
 tests/__init__.py
+tests/test_interface.py
 tests/test_reference.py
 tests/test_replay.py
 tools/check_repo.py
@@ -92,6 +95,8 @@ def check():
     assemblies = json.loads(record.read_text(encoding="utf-8"))["assemblies"]
     for doc in ("README.md", "README.ru.md"):
         text = (ROOT / doc).read_text(encoding="utf-8")
+        require(text.startswith("# ![Startline") and "](docs/banner.svg)" in text, doc)
+        require("python -m startline demo" in text, doc)
         for key, row in assemblies.items():
             a = row["development"]["v21"]
             u = row["development"]["u0"]

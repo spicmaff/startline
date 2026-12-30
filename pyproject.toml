@@ -4,16 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "epic-unified"
-version = "2.1.0"
-description = "Offline reference for ranking, scoring and auditing EPIC Unified outputs"
+version = "2.1.1"
+description = "Startline — ranking, scoring and file checks for transcription initiation in EPIC"
 requires-python = ">=3.10"
 readme = "README.md"
 dependencies = []
 
 [project.scripts]
+startline = "startline:main"
 epic-unified = "epic_unified.__main__:main"
 
 [tool.setuptools]
+py-modules = ["startline"]
 packages = ["epic_unified"]
 
 [tool.setuptools.package-data]

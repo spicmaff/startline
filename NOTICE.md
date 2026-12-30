@@ -1,7 +1,8 @@
 # Sources and redistribution
 
-This repository describes an entry in the [EPIC challenge](https://epic.autosome.org/).
-It is maintained independently of the organizers.
+Startline documents the method we developed for the [EPIC challenge](https://epic.autosome.org/).
+The project is independent of the organizers. Earlier snapshots used the
+name EPIC Unified. The method and release identifiers are unchanged.
 
 ## External references
 
