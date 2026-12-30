@@ -1,34 +1,15 @@
-# Historical implementation notes
+# Model code excerpts
 
-[Method](../docs/method.md) · [SHA-256 source map](../docs/sources.json) · [Reference tools](../README.md)
+These definitions preserve the names and arithmetic of the original experiments. They depend on the training environment and cannot run independently. The [source map](../docs/sources.json) records source hashes, line ranges and excerpt hashes.
 
-These are selected definitions from the project source. Each excerpt
-was parsed as Python and compared with its original file after checking
-the file against the corresponding release manifest. Leading imports,
-host orchestration, checkpoint access and unrelated branches are omitted.
-The snippets preserve the original identifiers for comparison. They
-are archival material and are outside the installed reference package.
+| File | Entry point | Purpose |
+|:---|:---|:---|
+| [scores.py](scores.py) | `basic`, `views` | Internal U0 readout and Bag weights |
+| [oof.py](oof.py) | `extra` | Wide readout used in Bag |
+| [deep.py](deep.py) | `Joint`, `loss`, `deploy` | Multi-task head, training objective and two-model average |
+| [decision.py](decision.py) | `order`, `decide` | v2 candidate order and fallback to U0 |
+| [judge.py](judge.py) | `pack`, `level` | Sorting, masked values and rank conversion |
 
-| File | What to look for |
-|:---|:---|
-| [Readouts](scores.py) | The depth, CNN and wide weights in the Bag branch of `views` |
-| [Wide head](oof.py) | The definition of the wide component in `extra` |
-| [Deep](deep.py) | The project-specific head, loss and the two-output average in `deploy` |
-| [Decision](decision.py) | The v2 comparison order and the fallback to U0 |
-| [Ranking](judge.py) | The original sign and tie ordering, including masked values |
+The [method](../docs/method.md) describes the subsequent v2.1 comparison. For a runnable example, [replay the two strands](../docs/reproduce.md) using synthetic model outputs.
 
-The history spans three stages. The earlier training code defined the
-base architecture and sampling. The v2 comparison selected a recipe for
-each assembly. The v2.1 review reconsidered oyster and shark with the
-already fitted models. The complete comparison rule is in the
-[technical appendix](../docs/method.md).
-
-The recorded v2 environment used Python 3.12.14, NumPy 2.4.0, PyTorch
-2.10.0+cu128, SciPy 1.17.0, pandas 2.3.3 and scikit-learn 1.8.0. These
-versions document the historical environment. The reference commands
-use the Python standard library alone.
-
-The original runtime supplied globals such as `np`, `torch`, `nn`,
-`fn`, `K`, `J` and the model factory. No example imports this folder.
-No numerical equivalence claim is made for retraining or GPU inference.
-See [NOTICE](../NOTICE.md) for the external backbone and scoring code.
+The v2 environment used Python 3.12.14, NumPy 2.4.0, PyTorch 2.10.0+cu128, SciPy 1.17.0, pandas 2.3.3 and scikit-learn 1.8.0. The excerpts omit imports, the model factory, checkpoint loading and job control. The [reference tools](../README.md) use the standard library.

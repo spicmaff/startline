@@ -20,6 +20,7 @@ docs/mark.svg
 docs/method.md
 docs/reproduce.md
 docs/sources.json
+docs/submission.md
 epic_unified/__init__.py
 epic_unified/__main__.py
 epic_unified/integrity.py
@@ -81,6 +82,27 @@ def check_file(name):
             require(all("href" not in k and not k.startswith("on") for k in node.attrib), name)
 
 
+def check_submission(assemblies):
+    """Match the five human-readable upload choices to the frozen main set."""
+    name = "docs/submission.md"
+    text = (ROOT / name).read_text(encoding="utf-8")
+    rows = [line for line in text.splitlines() if line.startswith("| `")]
+    require(len(rows) == len(assemblies) == 5, name + " file count")
+    for key, row in assemblies.items():
+        main = row["main"]
+        model = main["model"]
+        label = "CNN" if model == "CNN" else model.title()
+        expected = (f"| `{key}.txt.gz` | {label} | {row['rows']:,} | "
+                    f"{main['size_bytes']:,} | `{main['gzip_sha256'][:12]}` |")
+        require(rows.count(expected) == 1, name + " " + key)
+        if main != row["reserve"]:
+            prefix = row["reserve"]["gzip_sha256"][:12]
+            require(f"`{prefix}`" in text, name + " reserve " + key)
+    loop = re.findall(r"^  for assembly in (.+)$", text, flags=re.M)
+    require(len(loop) == 1 and sorted(loop[0].split()) == sorted(assemblies),
+            name + " validator assembly list")
+
+
 def check():
     for name in sorted(FILES):
         check_file(name)
@@ -93,6 +115,7 @@ def check():
     record = ROOT / "epic_unified/release.json"
     require(digest(record) == sources["release_sha256"], "release digest")
     assemblies = json.loads(record.read_text(encoding="utf-8"))["assemblies"]
+    check_submission(assemblies)
     for doc in ("README.md", "README.ru.md"):
         text = (ROOT / doc).read_text(encoding="utf-8")
         require(text.startswith("# ![Startline") and "](docs/banner.svg)" in text, doc)
@@ -106,7 +129,7 @@ def check():
             for metric in ("ap", "q"):
                 cells += [f"{a[metric]:.6f}", f"{a[metric] - u[metric]:+.6f}"]
             require(text.count("| " + " | ".join(cells) + " |") == 1, doc + " " + key)
-    print(f"PASS: {len(FILES)} files, local links, source digests, release manifest and both result tables")
+    print(f"PASS: {len(FILES)} files, local links, source digests, release manifest, upload checklist and both result tables")
 
 
 if __name__ == "__main__":
