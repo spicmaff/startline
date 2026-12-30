@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Two angles · Два угла · Startline</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f2e6;color:#24221d;font:17px/1.45 system-ui,sans-serif}
+main{width:min(960px,92%);margin:clamp(20px,5vh,64px) auto}
+header,.controls,.track{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:14px;border-bottom:1px solid}
+header strong,.readout,output,.formula{font:600 15px/1.4 ui-monospace,monospace;letter-spacing:.04em}
+h1{font-size:clamp(46px,8vw,88px);line-height:1;letter-spacing:-.06em;margin:.32em 0}
+em{font-family:Georgia,serif;color:#09685e;font-weight:400}
+p{margin:.75em 0;max-width:70ch;text-wrap:pretty}
+button{color:inherit;background:transparent;border:1px solid;border-radius:22px;padding:8px 17px;font:inherit;cursor:pointer}
+button:hover,#play{background:#24221d;color:#fff9eb}
+button:focus-visible,input:focus-visible{outline:3px solid #c04720;outline-offset:3px}
+.panels{display:grid;grid-template-columns:1.55fr 1fr;border:1.5px solid #24221d;margin:24px 0 18px}
+svg{display:block;width:100%;height:auto}
+.fig{background:#e2ede4;display:grid;align-content:center}
+.plot{background:#23241f;color:#fff9eb;display:grid;align-content:center}
+.readout{display:flex;justify-content:space-evenly;gap:12px;padding:8px 12px 20px;font-size:clamp(16px,2.4vw,23px);font-variant-numeric:tabular-nums}
+.controls{flex-wrap:wrap}
+.track{flex:1;min-width:min(100%,290px)}
+input{min-width:0;width:100%;height:36px;cursor:pointer;accent-color:#09685e}
+output{min-width:4ch;text-align:right;font-size:20px}
+footer{border-top:1px solid;margin-top:24px;font-size:15px}
+.formula{color:#09685e}
+:lang(ru) .en,:lang(en) .ru{display:none}
+@media(max-width:620px){
+ .panels{grid-template-columns:1fr}
+ .fig svg{max-height:215px}
+ .plot svg{max-height:210px}
+ .readout{padding-bottom:10px}
+ header strong{font-size:12px}
+ .controls{gap:7px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>STARTLINE　/　PS2　·　01</strong><button id="lang"><span class="ru">English</span><span class="en">Русский</span></button></header>
+<h1><span class="en">Two <em>angles</em></span><span class="ru">Два <em>угла</em></span></h1>
+<p class="en">Follow the two turns from left to right. Shift the second wave and watch the dot trace one cycle. The spread of each angle stays the same.</p>
+<p class="ru">Следите за поворотами слева направо. Сдвиньте вторую волну и проследите за точкой в течение одного цикла. Разброс каждого угла останется прежним.</p>
+<div class="panels">
+<div class="fig">
+<svg viewBox="0 0 552 290" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="α, β">
+  <defs>
+    <pattern id="screen" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+      <circle cx="2" cy="2" r=".9" fill="#171414" opacity=".34"/>
+    </pattern>
+    <radialGradient id="warm" cx=".28" cy=".2" r=".83">
+      <stop stop-color="#ffd4a2"/><stop offset=".58" stop-color="#fa8a57"/><stop offset="1" stop-color="#c34329"/>
+    </radialGradient>
+    <radialGradient id="cool" cx=".28" cy=".2" r=".84">
+      <stop stop-color="#c4ead8"/><stop offset=".58" stop-color="#58ae9e"/><stop offset="1" stop-color="#116962"/>
+    </radialGradient>
+    <g id="disc" stroke="#24211c" stroke-width="3">
+      <circle r="36"/>
+      <circle r="34" fill="url(#screen)" stroke="none"/>
+      <path d="M-30 -9 A31 31 0 0 1 11 -29 M-25 -9 Q-20 -23 -9 -25" stroke="#fff9dc" stroke-width="1.6" fill="none"/>
+      <path d="M32 -8A33 33 0 0 1 -29 18Q15 44 32 -8" fill="#241b17" opacity=".22" stroke="none"/>
+    </g>
+    <g id="pair">
+      <rect x="-15" y="-75" width="30" height="150" rx="8" fill="#efc787" stroke="#221e1a" stroke-width="3"/>
+      <rect x="-10" y="-75" width="7" height="145" fill="#ffefc1"/>
+      <path d="M-14 -4H14M-14 4H14" stroke="#221e1a" stroke-width="3"/>
+      <use xlink:href="#disc" fill="url(#cool)" y="-74"/>
+      <use xlink:href="#disc" fill="url(#warm)" y="74"/>
+      <rect x="-7" y="-81" width="14" height="14" fill="none" stroke="#25221d" stroke-width="3" transform="rotate(-18 0 -74)"/>
+      <circle cy="74" r="8" fill="none" stroke="#25221d" stroke-width="3"/>
+    </g>
+  </defs>
+  <path d="M22 145H530M119 15V275M276 15V275M433 15V275" fill="none" stroke="#4e493e" stroke-dasharray="4 5" stroke-width="1.5" opacity=".55"/>
+  <g transform="translate(119 145)"><g id="first"><use xlink:href="#pair"/></g></g>
+  <use xlink:href="#pair" x="276" y="145"/>
+  <g transform="translate(433 145)"><g id="third"><use xlink:href="#pair"/></g></g>
+</svg>
+<div class="readout"><span id="alpha"></span><span id="beta"></span></div>
+</div>
+<div class="plot">
+<svg viewBox="0 0 340 290" role="img" aria-label="β(α)">
+  <path d="M64 39H276V251H64Z" fill="none" stroke="#75776d" stroke-dasharray="4 5"/>
+  <path d="M32 145H306M170 11V279" fill="none" stroke="#a9afa4"/>
+  <g font-size="21" font-family="Georgia,serif" font-style="italic" fill="#fff9eb">
+    <text x="311" y="150">α</text><text x="183" y="24">β</text>
+  </g>
+  <path id="curve" fill="none" stroke="#9cdfcb" stroke-width="3"/>
+  <circle id="point" r="8" fill="#fc9160" stroke="#22231f" stroke-width="2"/>
+</svg>
+<div class="readout" id="rho" aria-live="polite"></div>
+</div>
+</div>
+<div class="controls">
+<div class="track">
+  <label for="phase"><span class="en">Phase</span><span class="ru">Сдвиг</span></label>
+  <input id="phase" type="range" min="0" max="180" step="1" value="45">
+  <output id="degrees" for="phase"></output>
+</div>
+<button data-phase="0">0°</button><button data-phase="90">90°</button><button data-phase="180">180°</button>
+<button id="play"></button>
+</div>
+<p class="en">At 0° the two turns add up. At 180° they cancel. At 90° the dot traces a circle. Knowing α alone leaves two possible values of β for most of the cycle.</p>
+<p class="ru">При 0° повороты складываются. При 180° они компенсируют друг друга. При 90° точка описывает окружность. Почти каждому значению α соответствуют два возможных значения β.</p>
+<footer>
+<p class="formula">α = 25° sin(t)　 β = 25° sin(t + φ)　 ρ = cos(φ)</p>
+<p class="en">ρ is the correlation over a full cycle. The middle pair stays fixed, so the first pair turns by −α and the last by β. The angles and timing are invented to illustrate covariance. PS2 describes equilibrium statistics.</p>
+<p class="ru">ρ — корреляция за полный цикл. Средняя пара зафиксирована, поэтому первая повёрнута на −α, а последняя на β. Углы и скорость выбраны для иллюстрации ковариации. PS2 описывает статистику равновесных конфигураций.</p>
+</footer>
+</main>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const root = document.documentElement;
+const slider = byId("phase");
+const cycle = 2 * Math.PI;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+let t = Math.PI / 4;
+let shift, last, frame;
+let playing = false;
+function draw() {
+  const x = Math.sin(t);
+  const y = Math.sin(t + shift);
+  byId("first").setAttribute("transform", "rotate(" + (-25*x) + ")");
+  byId("third").setAttribute("transform", "rotate(" + (25*y) + ")");
+  byId("alpha").textContent = "α = " + Math.round(25*x) + "°";
+  byId("beta").textContent = "β = " + Math.round(25*y) + "°";
+  byId("point").setAttribute("cx", 170 + 106*x);
+  byId("point").setAttribute("cy", 145 - 106*y);
+}
+function setPhase() {
+  shift = Number(slider.value) * Math.PI / 180;
+  const rho = Math.cos(shift).toFixed(2);
+  byId("rho").textContent = "ρ = " + (root.lang === "ru" ? rho.replace(".", ",") : rho);
+  byId("degrees").textContent = slider.value + "°";
+  const points = [];
+  for (let i = 0; i <= 240; i++) {
+    const a = i * cycle / 240;
+    points.push((170 + 106*Math.sin(a)) + "," + (145 - 106*Math.sin(a + shift)));
+  }
+  byId("curve").setAttribute("d", "M" + points.join("L") + "Z");
+  draw();
+}
+function tick(now) {
+  if (!playing) return;
+  if (last !== undefined) t = (t + Math.min(now - last, 80) * cycle / 6000) % cycle;
+  last = now;
+  draw();
+  frame = requestAnimationFrame(tick);
+}
+function label() {
+  byId("play").textContent = root.lang === "ru" ? (playing ? "Пауза" : "Пуск") : (playing ? "Pause" : "Play");
+}
+function animate(state) {
+  if (frame !== undefined) cancelAnimationFrame(frame);
+  playing = state;
+  last = undefined;
+  if (playing) frame = requestAnimationFrame(tick);
+  label();
+}
+root.lang = navigator.language.startsWith("ru") ? "ru" : "en";
+byId("lang").addEventListener("click", () => {
+  root.lang = root.lang === "en" ? "ru" : "en";
+  setPhase();
+  label();
+});
+byId("play").addEventListener("click", () => animate(!playing));
+slider.addEventListener("input", setPhase);
+for (const button of document.querySelectorAll("[data-phase]")) {
+  button.addEventListener("click", () => {
+    slider.value = button.dataset.phase;
+    setPhase();
+  });
+}
+reduced.addEventListener("change", () => { if (reduced.matches) animate(false); });
+setPhase();
+animate(!reduced.matches);
+</script>
+</body>
+</html>

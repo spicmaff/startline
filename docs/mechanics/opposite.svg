@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="552" height="420" viewBox="0 0 552 420" role="img" aria-labelledby="name detail">
+  <title id="name">02 · Negative correlation</title>
+  <desc id="detail">Two successive angles around the fixed middle pair. Their signs are opposite. A schematic for one coordinate.</desc>
+  <defs>
+    <pattern id="screen" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+      <circle cx="2" cy="2" r=".9" fill="#171414" opacity=".34"/>
+    </pattern>
+    <radialGradient id="warm" cx=".28" cy=".2" r=".83">
+      <stop stop-color="#ffd4a2"/><stop offset=".58" stop-color="#fa8a57"/><stop offset="1" stop-color="#c34329"/>
+    </radialGradient>
+    <radialGradient id="cool" cx=".28" cy=".2" r=".84">
+      <stop stop-color="#c4ead8"/><stop offset=".58" stop-color="#58ae9e"/><stop offset="1" stop-color="#116962"/>
+    </radialGradient>
+    <g id="disc" stroke="#24211c" stroke-width="3">
+      <circle r="36"/>
+      <circle r="34" fill="url(#screen)" stroke="none"/>
+      <path d="M-30 -9 A31 31 0 0 1 11 -29 M-25 -9 Q-20 -23 -9 -25" stroke="#fff9dc" stroke-width="1.6" fill="none"/>
+      <path d="M32 -8A33 33 0 0 1 -29 18Q15 44 32 -8" fill="#241b17" opacity=".22" stroke="none"/>
+    </g>
+    <g id="pair">
+      <rect x="-15" y="-75" width="30" height="150" rx="8" fill="#efc787" stroke="#221e1a" stroke-width="3"/>
+      <rect x="-10" y="-75" width="7" height="145" fill="#ffefc1"/>
+      <path d="M-14 -4H14M-14 4H14" stroke="#221e1a" stroke-width="3"/>
+      <use xlink:href="#disc" fill="url(#cool)" y="-74"/>
+      <use xlink:href="#disc" fill="url(#warm)" y="74"/>
+      <rect x="-7" y="-81" width="14" height="14" fill="none" stroke="#25221d" stroke-width="3" transform="rotate(-18 0 -74)"/>
+      <circle cy="74" r="8" fill="none" stroke="#25221d" stroke-width="3"/>
+    </g>
+  </defs>
+  <style>
+    @keyframes rock {0%,100% {transform:rotate(-25deg)} 50% {transform:rotate(25deg)}}
+    @keyframes mirror {0%,100% {transform:rotate(25deg)} 50% {transform:rotate(-25deg)}}
+    @media (prefers-reduced-motion:no-preference) {
+      .left {animation:rock 5s ease-in-out infinite}
+      .right {animation:mirror 5s ease-in-out infinite}
+    }
+  </style>
+  <rect width="552" height="420" fill="#f6e8d8"/>
+  <g font-family="DejaVu Sans Mono,monospace" font-size="21" fill="#2a251e">
+    <text x="30" y="46">02 / 02</text>
+    <text x="519" y="46" text-anchor="end">ρ = −1</text>
+  </g>
+  <path d="M30 66H522M30 339H522" stroke="#2a251e" opacity=".45"/>
+  <path d="M46 203H506M119 83V323M276 83V323M433 83V323" fill="none" stroke="#4e493e" stroke-dasharray="4 5" stroke-width="1.5" opacity=".55"/>
+  <g transform="translate(119 203)"><g class="left" transform="rotate(-25)"><use xlink:href="#pair"/></g></g>
+  <use xlink:href="#pair" x="276" y="203"/>
+  <g transform="translate(433 203)"><g class="left" transform="rotate(-25)"><use xlink:href="#pair"/></g></g>
+  <g fill="#28211d" font-size="23" font-family="DejaVu Serif, serif" font-style="italic">
+    <text x="44" y="387">α</text><text x="292" y="387">β</text>
+  </g>
+  <path d="M83 379H246M330 379H493" stroke="#45352e" stroke-width="1" opacity=".5"/>
+  <path d="M83 379C110 314 137 444 164 379S218 444 246 379" fill="none" stroke="#086758" stroke-width="4"/>
+  <path d="M330 379C357 314 384 444 411 379S465 444 493 379" transform="translate(0 758) scale(1 -1)" fill="none" stroke="#b74022" stroke-width="4"/>
+</svg>

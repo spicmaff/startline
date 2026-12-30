@@ -17,6 +17,13 @@ README.md
 README.ru.md
 docs/banner.svg
 docs/mark.svg
+docs/mechanics/README.md
+docs/mechanics/README.ru.md
+docs/mechanics/angles.html
+docs/mechanics/cover.svg
+docs/mechanics/interval.svg
+docs/mechanics/opposite.svg
+docs/mechanics/same.svg
 docs/method.md
 docs/reproduce.md
 docs/sources.json
@@ -69,17 +76,28 @@ def check_file(name):
     if name.endswith(".json"):
         json.loads(body)
     if name.endswith(".md"):
-        for link in re.findall(r"\]\(([^)]+)\)", body):
+        links = re.findall(r"\]\(([^)]+)\)", body)
+        links.extend(re.findall(r'(?:href|src)="([^"]+)"', body))
+        for link in links:
             if link.startswith("https://"):
                 continue
             target = (p.parent / link.split("#", 1)[0]).resolve()
             require(target.is_relative_to(ROOT) and target.relative_to(ROOT).as_posix() in FILES, link)
     if name.endswith(".svg"):
         svg = ElementTree.fromstring(body)
+        ids = {node.attrib["id"] for node in svg.iter() if "id" in node.attrib}
+        require("@import" not in body.lower(), name)
+        for ref in re.findall(r"url\(([^)]*)\)", body, flags=re.I):
+            require(ref.startswith("#") and ref[1:] in ids, name)
         for node in svg.iter():
             require(node.tag.split("}")[-1] in {"svg", "title", "desc", "defs", "linearGradient",
-                    "stop", "pattern", "path", "g", "rect", "text"}, node.tag)
-            require(all("href" not in k and not k.startswith("on") for k in node.attrib), name)
+                    "stop", "pattern", "path", "g", "rect", "text", "radialGradient",
+                    "circle", "use", "style"}, node.tag)
+            for key, value in node.attrib.items():
+                attr = key.split("}")[-1].lower()
+                require(not attr.startswith("on"), name)
+                if attr == "href":
+                    require(node.tag.endswith("}use") and value.startswith("#") and value[1:] in ids, name)
 
 
 def check_submission(assemblies):

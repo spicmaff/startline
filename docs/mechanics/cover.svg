@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="464" viewBox="0 0 1120 464" role="img" aria-labelledby="name detail">
+<title id="name">DNA in motion · Startline</title>
+<desc id="detail">Diagram of a double helix in teal and vermilion. The beads represent positions, not individual atoms.</desc>
+<defs><pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-27)">
+<circle cx="2" cy="2" r="1" fill="#2f2015" fill-opacity=".29"/></pattern>
+<pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+<path d="M0 0V4" stroke="#382616" stroke-opacity=".46" stroke-width="1.65"/></pattern>
+<radialGradient id="gt" cx=".28" cy=".2" r=".86">
+<stop stop-color="#c2e0c8"/><stop offset=".54" stop-color="#58a89b"/><stop offset="1" stop-color="#08625e"/></radialGradient>
+<g id="t"><circle r="50" stroke="#26211f" stroke-width="4" fill="url(#gt)"/>
+<circle r="48" fill="url(#dots)"/>
+<path d="M-41 -19A45 45 0 0 1 11 -43M-35 -19 A39 39 0 0 1 -11 -37" stroke="#fff9dc" stroke-opacity=".67" fill="none" stroke-width="1.7"/>
+<path d="M40 -25Q68 16 24 43Q-3 58 -34 35Q13 42 40 -25" fill="#211915" opacity=".14"/>
+<path d="M16 -46Q53 -28 40 14T-16 44" fill="none" stroke="#281e1b" stroke-opacity=".54" stroke-width="1.1"/>
+</g><radialGradient id="gr" cx=".28" cy=".2" r=".86">
+<stop stop-color="#ffd298"/><stop offset=".54" stop-color="#f88a5f"/><stop offset="1" stop-color="#c54628"/></radialGradient>
+<g id="r"><circle r="50" stroke="#26211f" stroke-width="4" fill="url(#gr)"/>
+<circle r="48" fill="url(#dots)"/>
+<path d="M-41 -19A45 45 0 0 1 11 -43M-35 -19 A39 39 0 0 1 -11 -37" stroke="#fff9dc" stroke-opacity=".67" fill="none" stroke-width="1.7"/>
+<path d="M40 -25Q68 16 24 43Q-3 58 -34 35Q13 42 40 -25" fill="#211915" opacity=".14"/>
+<path d="M16 -46Q53 -28 40 14T-16 44" fill="none" stroke="#281e1b" stroke-opacity=".54" stroke-width="1.1"/>
+</g><radialGradient id="gy" cx=".28" cy=".2" r=".86">
+<stop stop-color="#fff6cf"/><stop offset=".54" stop-color="#f1c885"/><stop offset="1" stop-color="#b18451"/></radialGradient>
+<g id="y"><circle r="50" stroke="#26211f" stroke-width="4" fill="url(#gy)"/>
+<circle r="48" fill="url(#dots)"/>
+<path d="M-41 -19A45 45 0 0 1 11 -43M-35 -19 A39 39 0 0 1 -11 -37" stroke="#fff9dc" stroke-opacity=".67" fill="none" stroke-width="1.7"/>
+<path d="M40 -25Q68 16 24 43Q-3 58 -34 35Q13 42 40 -25" fill="#211915" opacity=".14"/>
+<path d="M16 -46Q53 -28 40 14T-16 44" fill="none" stroke="#281e1b" stroke-opacity=".54" stroke-width="1.1"/>
+</g>
+<g id="step">
+<rect x="-105" y="-15" width="210" height="30" rx="14" fill="#e1ae6e" stroke="#28211c" stroke-width="3.5"/>
+<rect x="-99" y="-8" width="198" height="19" rx="4" fill="#ffe5ab"/>
+<path d="M-97 6H96" stroke="#493a29" opacity=".4" stroke-width="3"/>
+<rect x="-101" y="-15" width="202" height="30" rx="10" fill="url(#hatch)"/>
+<path d="M-6 -15V15M5 -15V15" stroke="#433528" stroke-width="2.5"/></g>
+<g id="ink"><rect x="-9" y="-9" width="18" height="18" fill="none" stroke="#221e19" stroke-width="4"/></g>
+<g id="sun"><path d="M0 -15V15M-15 0H15" stroke="#ffca54" stroke-width="4"/></g></defs>
+<rect width="1120" height="464" fill="#fbf8ef"/>
+<g fill="#211e1a" font-family="DejaVu Sans, sans-serif">
+<g transform="translate(49 35) scale(.43)" fill="none" stroke-width="12" stroke-linejoin="round"><path d="M9 43H32L45 14H78M65 1L78 14L65 27" stroke="#0f7065"/><path d="M82 46H58L45 75H13M26 62L13 75L26 88" stroke="#e06035"/></g>
+<text x="108" y="62" font-family="DejaVu Sans Mono,monospace" font-size="18" letter-spacing="3.4">STARTLINE  /  EPIC 2026</text>
+<text x="39" y="231" font-weight="bold" font-size="193" letter-spacing="-13">DNA</text>
+<text x="42" y="345" font-size="113" letter-spacing="-5.5" font-style="italic" font-family="Georgia, Bitstream Charter, DejaVu Serif, serif" fill="#116e64">in motion</text>
+<g transform="translate(53 387)"><rect width="86" height="38" rx="4" fill="#126c61"/><text x="43" y="26" text-anchor="middle" fill="#fff9ee" font-family="monospace" font-size="20">PS2</text>
+<text x="110" y="27" font-style="italic" font-family="Georgia,DejaVu Serif,serif" font-size="23">Plodia interpunctella</text></g>
+</g>
+<g fill="#e35930"><rect x="474" y="129" width="14" height="14" transform="rotate(-13 481 136)"/><rect x="536" y="182" width="8" height="8" fill="#177164"/><rect x="523" y="363" width="11" height="11" fill="#e5a331"/></g>
+<use xlink:href="#ink" transform="translate(544 95) rotate(12) scale(1.38)"/><use xlink:href="#ink" transform="translate(507 253) rotate(-17) scale(.75)"/>
+<use xlink:href="#t" transform="translate(962 107) scale(0.6)"/>
+<use xlink:href="#r" transform="translate(1060 -94) scale(0.6)"/>
+<use xlink:href="#r" transform="translate(864 307) scale(0.59)"/>
+<use xlink:href="#t" transform="translate(673 503) scale(0.61)"/>
+<use xlink:href="#t" transform="translate(765 507) scale(0.59)"/>
+<use xlink:href="#r" transform="translate(772 303) scale(0.62)"/>
+<use xlink:href="#t" transform="translate(720 506) scale(0.76)"/>
+<use xlink:href="#r" transform="translate(817 305) scale(0.76)"/>
+<use xlink:href="#t" transform="translate(915 104) scale(0.77)"/>
+<use xlink:href="#t" transform="translate(872 104) scale(0.63)"/>
+<use xlink:href="#t" transform="translate(1010 110) scale(0.77)"/>
+<use xlink:href="#y" transform="translate(698 533) scale(.39)"/>
+<use xlink:href="#y" transform="translate(786 332) scale(.39)"/>
+<use xlink:href="#r" transform="translate(1013 -97) scale(0.77)"/>
+<use xlink:href="#y" transform="translate(919 131) scale(.39)"/>
+<use xlink:href="#t" transform="translate(1050 108) scale(0.6)"/>
+<use xlink:href="#r" transform="translate(911 310) scale(0.78)"/>
+<use xlink:href="#r" transform="translate(973 -95) scale(0.65)"/>
+<use xlink:href="#t" transform="translate(626 501) scale(0.78)"/>
+<use xlink:href="#y" transform="translate(1047 -70) scale(.39)"/>
+<use xlink:href="#t" transform="translate(811 509) scale(0.8)"/>
+<use xlink:href="#r" transform="translate(947 306) scale(0.61)"/>
+<use xlink:href="#r" transform="translate(727 302) scale(0.8)"/>
+<use xlink:href="#t" transform="translate(590 505) scale(0.66)"/>
+<use xlink:href="#t" transform="translate(843 502) scale(0.62)"/>
+<use xlink:href="#t" transform="translate(829 104) scale(0.81)"/>
+<use xlink:href="#r" transform="translate(695 308) scale(0.69)"/>
+<use xlink:href="#t" transform="translate(1091 106) scale(0.83)"/>
+<use xlink:href="#r" transform="translate(934 -93) scale(0.83)"/>
+<use xlink:href="#t" transform="translate(802 113) scale(0.7)"/>
+<use xlink:href="#y" transform="translate(1058 133) scale(.39)"/>
+<use xlink:href="#r" transform="translate(984 302) scale(0.85)"/>
+<use xlink:href="#t" transform="translate(554 509) scale(0.85)"/>
+<use xlink:href="#t" transform="translate(1113 94) scale(0.65)"/>
+<use xlink:href="#r" transform="translate(912 -81) scale(0.72)"/>
+<use xlink:href="#y" transform="translate(984 329) scale(.39)"/>
+<use xlink:href="#y" transform="translate(540 536) scale(.39)"/>
+<use xlink:href="#t" transform="translate(875 496) scale(0.87)"/>
+<use xlink:href="#r" transform="translate(664 315) scale(0.88)"/>
+<use xlink:href="#r" transform="translate(1001 286) scale(0.66)"/>
+<use xlink:href="#t" transform="translate(537 525) scale(0.74)"/>
+<use xlink:href="#y" transform="translate(908 523) scale(.39)"/>
+<use xlink:href="#y" transform="translate(690 342) scale(.39)"/>
+<use xlink:href="#t" transform="translate(775 123) scale(0.9)"/>
+<use xlink:href="#t" transform="translate(887 477) scale(0.68)"/>
+<use xlink:href="#r" transform="translate(652 334) scale(0.76)"/>
+<use xlink:href="#y" transform="translate(804 150) scale(.39)"/>
+<use xlink:href="#step" transform="translate(1013 7) rotate(31.3) scale(1.42 1)"/>
+<use xlink:href="#step" transform="translate(1036 -31) rotate(31.3) scale(1.18 1)"/>
+<use xlink:href="#step" transform="translate(1059 -69) rotate(31.3) scale(0.53 1)"/>
+<use xlink:href="#step" transform="translate(642 615) rotate(31.3) scale(1.4 1)"/>
+<use xlink:href="#step" transform="translate(665 577) rotate(31.3) scale(1.29 1)"/>
+<use xlink:href="#step" transform="translate(689 539) rotate(31.3) scale(0.72 1)"/>
+<use xlink:href="#step" transform="translate(712 501) rotate(31.3) scale(0.09 1)"/>
+<use xlink:href="#step" transform="translate(735 463) rotate(31.3) scale(0.87 1)"/>
+<use xlink:href="#step" transform="translate(758 425) rotate(31.3) scale(1.35 1)"/>
+<use xlink:href="#step" transform="translate(781 387) rotate(31.3) scale(1.36 1)"/>
+<use xlink:href="#step" transform="translate(804 349) rotate(31.3) scale(0.89 1)"/>
+<use xlink:href="#step" transform="translate(827 311) rotate(31.3) scale(0.12 1)"/>
+<use xlink:href="#step" transform="translate(851 273) rotate(31.3) scale(0.69 1)"/>
+<use xlink:href="#step" transform="translate(874 235) rotate(31.3) scale(1.27 1)"/>
+<use xlink:href="#step" transform="translate(897 197) rotate(31.3) scale(1.41 1)"/>
+<use xlink:href="#step" transform="translate(920 159) rotate(31.3) scale(1.05 1)"/>
+<use xlink:href="#step" transform="translate(943 121) rotate(31.3) scale(0.33 1)"/>
+<use xlink:href="#step" transform="translate(966 83) rotate(31.3) scale(0.5 1)"/>
+<use xlink:href="#step" transform="translate(990 45) rotate(31.3) scale(1.16 1)"/>
+<use xlink:href="#t" transform="translate(1136 82) scale(0.92)"/>
+<use xlink:href="#r" transform="translate(890 -68) scale(0.92)"/>
+<use xlink:href="#t" transform="translate(769 145) scale(0.77)"/>
+<use xlink:href="#y" transform="translate(881 -41) scale(.39)"/>
+<use xlink:href="#r" transform="translate(1019 271) scale(0.94)"/>
+<circle cx="1010" cy="258" r="12" fill="none" stroke="#231f1b" stroke-width="2.6"/>
+<use xlink:href="#t" transform="translate(1137 56) scale(0.72)"/>
+<use xlink:href="#t" transform="translate(521 541) scale(0.95)"/>
+<use xlink:href="#ink" transform="translate(529 536) rotate(5)"/>
+<use xlink:href="#r" transform="translate(889 -42) scale(0.79)"/>
+<use xlink:href="#r" transform="translate(1015 242) scale(0.73)"/>
+<use xlink:href="#t" transform="translate(899 459) scale(0.96)"/>
+<use xlink:href="#ink" transform="translate(907 454) rotate(-29)"/>
+<use xlink:href="#r" transform="translate(641 354) scale(0.97)"/>
+<circle cx="632" cy="341" r="12" fill="none" stroke="#231f1b" stroke-width="2.6"/>
+<use xlink:href="#t" transform="translate(890 427) scale(0.75)"/>
+<use xlink:href="#r" transform="translate(650 385) scale(0.81)"/>
+<use xlink:href="#t" transform="translate(764 168) scale(0.99)"/>
+<circle cx="755" cy="155" r="12" fill="none" stroke="#231f1b" stroke-width="2.6"/>
+<use xlink:href="#t" transform="translate(777 202) scale(0.83)"/>
+<use xlink:href="#t" transform="translate(1138 31) scale(1.01)"/>
+<use xlink:href="#r" transform="translate(889 -16) scale(1.01)"/>
+<use xlink:href="#t" transform="translate(1121 -5) scale(0.79)"/>
+<use xlink:href="#y" transform="translate(1160 58) scale(.39)"/>
+<use xlink:href="#r" transform="translate(906 20) scale(0.83)"/>
+<use xlink:href="#r" transform="translate(1011 214) scale(1.03)"/>
+<use xlink:href="#r" transform="translate(991 176) scale(0.8)"/>
+<use xlink:href="#y" transform="translate(1042 241) scale(.39)"/>
+<use xlink:href="#t" transform="translate(860 356) scale(0.81)"/>
+<use xlink:href="#r" transform="translate(682 456) scale(0.84)"/>
+<use xlink:href="#t" transform="translate(882 396) scale(1.04)"/>
+<circle cx="873" cy="383" r="12" fill="none" stroke="#231f1b" stroke-width="2.6"/>
+<use xlink:href="#r" transform="translate(660 417) scale(1.04)"/>
+<use xlink:href="#ink" transform="translate(668 412) rotate(4)"/>
+<use xlink:href="#r" transform="translate(728 536) scale(0.83)"/>
+<use xlink:href="#t" transform="translate(814 276) scale(0.84)"/>
+<use xlink:href="#t" transform="translate(1080 -82) scale(0.83)"/>
+<use xlink:href="#r" transform="translate(947 97) scale(0.83)"/>
+<use xlink:href="#y" transform="translate(878 423) scale(.39)"/>
+<use xlink:href="#y" transform="translate(669 444) scale(.39)"/>
+<use xlink:href="#r" transform="translate(752 577) scale(1.06)"/>
+<circle cx="743" cy="564" r="12" fill="none" stroke="#231f1b" stroke-width="2.6"/>
+<use xlink:href="#t" transform="translate(791 236) scale(1.06)"/>
+<use xlink:href="#sun" transform="translate(799 231) rotate(19)"/>
+<use xlink:href="#t" transform="translate(1105 -41) scale(1.07)"/>
+<use xlink:href="#ink" transform="translate(1113 -46) rotate(33)"/>
+<use xlink:href="#y" transform="translate(718 604) scale(.39)"/>
+<use xlink:href="#r" transform="translate(923 56) scale(1.07)"/>
+<circle cx="914" cy="43" r="12" fill="none" stroke="#231f1b" stroke-width="2.6"/>
+<use xlink:href="#y" transform="translate(762 263) scale(.39)"/>
+<use xlink:href="#r" transform="translate(972 138) scale(1.07)"/>
+<use xlink:href="#sun" transform="translate(980 133) rotate(18)"/>
+<use xlink:href="#t" transform="translate(838 317) scale(1.08)"/>
+<use xlink:href="#r" transform="translate(704 496) scale(1.08)"/>
+<use xlink:href="#y" transform="translate(897 83) scale(.39)"/>
+</svg>

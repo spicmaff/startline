@@ -18,6 +18,12 @@ Only the Pacific spiny dogfish changed from v2 to v2.1. Switching from Bag to De
 
 **AP** measures detection. **Q** measures agreement between dense ranks at positions with positive counts. We computed both deltas against **U0**, our internal depth model, using [unrounded values](epic_unified/release.json). We reused training holdouts to select models. Performance against the [official dinucleotide baseline](https://epic.autosome.org/docs/baseline-solutions) on hidden data remains unknown.
 
+## From the lab
+
+[![DNA in motion · An illustrated research note](docs/mechanics/cover.svg)](docs/mechanics/README.md)
+
+[**DNA in motion**](docs/mechanics/README.md) · In one experiment with the Indianmeal moth, our best result came from a row called `off`. Two moving angles explain what we switched off and why PS2 stayed out of v2.1.
+
 ## Run locally
 
 From the repository root, use Python 3.10+ with the standard library.

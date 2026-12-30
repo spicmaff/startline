@@ -10,6 +10,14 @@
 !/docs/*.md
 !/docs/banner.svg
 !/docs/mark.svg
+!/docs/mechanics/
+!/docs/mechanics/README.md
+!/docs/mechanics/README.ru.md
+!/docs/mechanics/angles.html
+!/docs/mechanics/cover.svg
+!/docs/mechanics/interval.svg
+!/docs/mechanics/opposite.svg
+!/docs/mechanics/same.svg
 !/startline.py
 !/docs/sources.json
 !/epic_unified/

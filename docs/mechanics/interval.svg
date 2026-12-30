@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="306" viewBox="0 0 1120 306" role="img" aria-labelledby="name detail">
+  <title id="name">R02 · Change in average precision after export</title>
+  <desc id="detail">J minus S is +0.000750. The interval from −0.001821 to +0.003322 includes zero and the preselected +0.001 threshold.</desc>
+  <rect width="1120" height="306" fill="#22231f"/>
+  <g fill="#fdf9ec" font-family="DejaVu Sans Mono,monospace">
+    <text x="38" y="52" font-size="24" letter-spacing="3">R02 / ΔAP</text>
+    <text x="1080" y="52" text-anchor="end" font-size="25">J − S</text>
+    <path d="M40 77H1080" stroke="#fdf9ec" stroke-opacity=".27"/>
+    <path d="M90 121V236M250 121V236M730 121V236M890 121V236M1050 121V236" stroke="#fdf9ec" opacity=".22" stroke-dasharray="3 5"/>
+    <path d="M410 96V236" stroke="#fff9ed" stroke-width="2"/>
+    <path d="M570 96V236" stroke="#ff9765" stroke-dasharray="7 5" stroke-width="3"/>
+    <path d="M118.56 174H941.56M118.56 157V191M941.56 157V191" fill="none" stroke="#9cdfcb" stroke-width="5"/>
+    <circle cx="530.06" cy="174" r="13" stroke="#22231f" stroke-width="4" fill="#9cdfcb"/>
+    <path d="M530.06 157V127H585" fill="none" stroke="#9cdfcb" stroke-width="1.5"/>
+    <g font-size="23">
+      <text x="595" y="132" text-anchor="start" fill="#9cdfcb">+0.000750</text>
+      <text x="118.56" y="222" text-anchor="middle">−0.001821</text>
+      <text x="941.56" y="222" text-anchor="middle">+0.003322</text>
+      <text x="410" y="275" text-anchor="middle">0</text>
+      <text x="570" y="275" text-anchor="middle" fill="#ff9765">+0.001</text>
+    </g>
+  </g>
+</svg>
