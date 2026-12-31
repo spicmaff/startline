@@ -2,13 +2,13 @@
 
 ## Short description
 
-We trained species-specific convolutional networks on EPIC DNA sequences and pooled csRNA-seq counts. Inputs encoded base identity, letter case and unknown bases. We adapted the multiscale CNN from the Claude Science Plodia example. We used the CNN score for octopus, a weighted combination of three readouts for oyster and milkweed bug, and an average of two multi-task models for moth and dogfish. We scored the forward sequence and its reverse complement, ranked both strands together within each assembly and converted rank r to r^(-0.6). We broke ties by template order, assigned zero to masked bases and rounded to five decimal places. We selected models using average precision and dense-rank correlation on held-out training records. Repeated use of these records for selection limits what the scores tell us about unseen data.
+We trained species-specific convolutional networks on EPIC DNA sequences and pooled csRNA-seq counts. Inputs encoded base identity, letter case and unknown bases. We adapted the multiscale CNN from the organizers’ Plodia example. We used the CNN score for octopus, a weighted combination of three readouts for oyster and milkweed bug, and an average of two multi-task models for moth and dogfish. We scored the forward sequence and its reverse complement, ranked both strands together within each assembly and converted rank r to r^(-0.6). We broke ties by template order, assigned zero to masked bases and rounded to five decimal places. We selected models using average precision and dense-rank correlation on held-out training records. Repeated use of these records for selection limits what the scores tell us about unseen data.
 
 ## Data and model choices
 
 We used the [EPIC data release](https://doi.org/10.5281/zenodo.22285754) and its strand-specific templates. We split the provided training records into fitting and selection sets. We pooled counts across replicates at eligible positions. The v2.1 comparison reused fitted models and did not use leaderboard feedback.
 
-The [Claude Science Plodia implementation](https://epic.autosome.org/news/claude-science-writeup) supplied the convolutional backbone and sequence encoding. The reference network takes 8,192 bases and scores the central 7,168. Both orientations share weights. For the reference CNN we reused the earlier Plodia fit and trained the other four species from scratch.
+The [Plodia reference implementation](../NOTICE.md) supplied the convolutional backbone and sequence encoding. The reference network takes 8,192 bases and scores the central 7,168. Both orientations share weights. For the reference CNN we reused the earlier Plodia fit and trained the other four species from scratch.
 
 | Readout | Species in v2.1 | Score before ranking |
 |:---|:---|:---|
