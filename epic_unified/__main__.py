@@ -1,4 +1,4 @@
-"""Startline checks and scores EPIC transcription initiation predictions. For component replay use python -m epic_unified.replay."""
+"""Replay, check and score EPIC transcription initiation predictions."""
 
 import argparse
 import gzip
@@ -7,7 +7,7 @@ from pathlib import Path
 import tempfile
 import zlib
 
-from . import __version__
+from . import __version__, replay
 from .integrity import inspect_file, verify_set
 from .metrics import evaluate
 from .replay import release as manifest
@@ -32,6 +32,10 @@ def main(argv=None, *, prog="epic-unified"):
     cli.add_argument("--version", action="version", version=__version__)
     sub = cli.add_subparsers(dest="cmd", required=True)
     sub.add_parser("demo", help="run a six-row synthetic example")
+    replay.add_arguments(sub.add_parser(
+        "replay", help="rank two strands of component scores from JSON",
+        description="Combine and rank the plus and minus strands of a small JSON fixture.",
+    ))
     sub.add_parser("manifest", help="show the frozen five-assembly record")
     check = sub.add_parser("check", help="stream one canonical EPIC gzip")
     check.add_argument("path", type=Path)
@@ -46,6 +50,8 @@ def main(argv=None, *, prog="epic-unified"):
     try:
         if args.cmd == "manifest":
             result = manifest()
+        elif args.cmd == "replay":
+            result = replay.run(args)
         elif args.cmd == "demo":
             result = demo()
         elif args.cmd == "check":

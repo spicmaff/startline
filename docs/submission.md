@@ -2,10 +2,10 @@
 
 | Deliverable | Deadline | Where |
 |:---|:---|:---|
-| Five prediction files | 31 Dec 2026, 23:59 AoE · 1 Jan 2027, 14:59 Moscow | [EPIC](https://epic.autosome.org/) → Submissions |
-| Team questionnaire and method | 7 Jan 2027 | [Organizer form](https://docs.google.com/forms/d/e/1FAIpQLSdl3ditEJI0WUdALFkqeY_-T6HgqsTNlxvVa_qNjxMX9E6rYQ/viewform) |
+| Five prediction files | 1 Jan 2027, 23:59 AoE · 2 Jan 2027, 14:59 Moscow | [EPIC](https://epic.autosome.org/) → Submissions |
+| Team questionnaire and method | 7 Jan 2027, 23:59 AoE · 8 Jan 2027, 14:59 Moscow | [Organizer form](https://docs.google.com/forms/d/e/1FAIpQLSdl3ditEJI0WUdALFkqeY_-T6HgqsTNlxvVa_qNjxMX9E6rYQ/viewform) |
 
-**Only the last upload for each species counts.** A missing species receives the worst rank. The [deadline notice](https://epic.autosome.org/news/final-deadline-reminders) gives no hour for the questionnaire. Only the EPIC portal can confirm which files it accepted.
+**Only the last upload for each species counts.** A missing species receives the worst rank. The [organizers’ notice](https://epic.autosome.org/news/final-deadline-reminders) lists both deadlines. Use the EPIC portal to confirm which files it accepted.
 
 ## 1. Identify the five files
 

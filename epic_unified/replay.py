@@ -73,17 +73,25 @@ def export(result, path):
     return inspect_file(path, len(levels))
 
 
-def main(argv=None):
-    cli = argparse.ArgumentParser(description=__doc__)
+def add_arguments(cli):
     cli.add_argument("fixture", type=Path)
     cli.add_argument("--role", choices=["main", "reserve"], default="main")
     cli.add_argument("--output", type=Path, help="optional new .txt.gz file")
+
+
+def run(args):
+    result = replay(json.loads(args.fixture.read_text(encoding="utf-8")), args.role)
+    if args.output:
+        result["audit"] = export(result, args.output)
+    return result
+
+
+def main(argv=None):
+    cli = argparse.ArgumentParser(description=__doc__)
+    add_arguments(cli)
     args = cli.parse_args(argv)
     try:
-        result = replay(json.loads(args.fixture.read_text(encoding="utf-8")), args.role)
-        if args.output:
-            result["audit"] = export(result, args.output)
-        print(json.dumps(result, indent=2, allow_nan=False))
+        print(json.dumps(run(args), indent=2, allow_nan=False))
     except (OSError, ValueError, TypeError, OverflowError) as error:
         cli.error(str(error))
 

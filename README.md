@@ -1,12 +1,46 @@
 # ![Startline · EPIC 2026](docs/banner.svg)
 
-[Method](docs/method.md) · [Submission checklist](docs/submission.md) · [Run the examples](docs/reproduce.md) · [Русский](README.ru.md)
+[Русский](README.ru.md) · [Method](docs/method.md) · [Examples](docs/reproduce.md) · [DNA in motion](docs/mechanics/README.md) · [Submission](docs/submission.md)
 
-We predicted where transcription starts and how strong the signal is on each DNA strand for five species in [EPIC](https://epic.autosome.org/). Startline contains the **v2.1 model choices**, the code that turns component scores into ranked predictions, and checks for the five output files.
+**Where does transcription start on each strand of DNA, and how strong is the signal?** For [EPIC](https://epic.autosome.org/) we trained convolutional networks for five species, from the Indianmeal moth to the Pacific spiny dogfish.
 
-## Model selection
+This repository documents **Startline v2.1**. You can replay the steps from component scores to ranked predictions, compute both metrics and verify exported files. The [model excerpts](research/README.md) show the output heads and training objectives. The full training pipeline, fitted weights, challenge data and submitted files remain outside this repository. [Sources and permissions](NOTICE.md)
 
-Only the Pacific spiny dogfish changed from v2 to v2.1. Switching from Bag to Deep raised average precision from **0.109602 to 0.164259** and rank correlation from **0.375358 to 0.411638** on the records used for selection. The other four files are byte-identical across versions.
+## Public leaderboard · 1 January 2027
+
+**51st of 119 entries.** Startline placed one spot ahead of the CNN baseline and 34 ahead of the dinucleotide baseline. The largest gap in our favour was on dogfish. Startline ranked 42nd and the CNN ranked 54th.
+
+[![Ranks for five species. Startline led CNN on milkweed bug, dogfish and octopus, and trailed on moth and oyster.](docs/ranks.en.svg)](docs/leaderboard-2027-01-01.csv)
+
+A positive gap means Startline ranked ahead of the CNN. These ranks capture the public half of the test set. EPIC uses the other half for the final ranking.
+
+[Snapshot (CSV)](docs/leaderboard-2027-01-01.csv) · [Live leaderboard](https://epic.autosome.org/leaderboard) · [EPIC scoring](https://epic.autosome.org/docs/epic-scoring)
+
+## Try the example on the banner
+
+Run these commands from the repository root with Python 3.10+ and the standard library. The examples work offline on a CPU.
+
+```sh
+python -m startline replay examples/strands.json
+python -m startline demo
+```
+
+`replay` combines [two synthetic model outputs](examples/strands.json) at each position. The two strands tie at the first position, so template order breaks the tie. The middle position is masked on both strands.
+
+The expected `levels` are `[100000, 0, 51728, 65975, 0, 43528]`. Divide by 100,000 to recover the six scores on the banner, plus strand first. The `demo` command also checks a temporary gzip file and computes AP and Q. Expect `release_match: false` for this synthetic file because the demo checks its format without comparing it to a submission hash.
+
+[Walk through the six rows](docs/reproduce.md) · [Check a full export](docs/submission.md)
+
+## How we chose the models
+
+We used one CNN for octopus, combined three outputs for oyster and milkweed bug (Bag), and averaged two multi-task networks for moth and dogfish (Deep).
+
+Only the dogfish file changed from v2 to v2.1. On the records used for selection, switching from Bag to Deep raised average precision from **0.109602 to 0.164259** and rank correlation from **0.375358 to 0.411638**.
+
+<details>
+<summary><strong>Internal validation scores for all five species</strong></summary>
+
+We reused held-out training records to select the models, so these estimates may be optimistic. **AP** measures detection. **Q** measures correlation between dense ranks at positions with positive counts. Both differences use [unrounded scores](epic_unified/release.json) relative to **U0**, our internal depth model. The public leaderboard uses separate data and [different baselines](https://epic.autosome.org/docs/baseline-solutions).
 
 | Species | Assembly | Model | AP | Δ AP vs U0 | Q | Δ Q vs U0 |
 |:---|:---|:---|---:|---:|---:|---:|
@@ -16,25 +50,19 @@ Only the Pacific spiny dogfish changed from v2 to v2.1. Switching from Bag to De
 | Milkweed bug | `Ofas_2.0` | Bag | 0.176219 | +0.000772 | 0.422099 | +0.004534 |
 | Dogfish | `sSquSuc5.hap2` | Deep | 0.164259 | +0.056708 | 0.411638 | +0.045604 |
 
-**AP** measures detection. **Q** measures agreement between dense ranks at positions with positive counts. We computed both deltas against **U0**, our internal depth model, using [unrounded values](epic_unified/release.json). We reused training holdouts to select models. Performance against the [official dinucleotide baseline](https://epic.autosome.org/docs/baseline-solutions) on hidden data remains unknown.
+</details>
 
-## From the lab
+## Can DNA mechanics help?
 
 [![DNA in motion · An illustrated research note](docs/mechanics/cover.svg)](docs/mechanics/README.md)
 
-[**DNA in motion**](docs/mechanics/README.md) · In one experiment with the Indianmeal moth, our best result came from a row called `off`. Two moving angles explain what we switched off and why PS2 stayed out of v2.1.
+In one moth experiment we tried five ways to adjust a network’s predictions using DNA mechanics. A sixth option, `off`, left them untouched and scored highest on both metrics. [DNA in motion](docs/mechanics/README.md) shows how two neighbouring turns of DNA led to 90 features and why we left them out of v2.1.
 
-## Run locally
-
-From the repository root, use Python 3.10+ with the standard library.
+## Verify the checkout
 
 ```sh
-python -m startline demo
-python -m startline score examples/mini.json
 python -m unittest discover
 python tools/check_repo.py
 ```
 
-The banner shows the [synthetic strand example](examples/strands.json). The middle position is masked on both strands. A separate [scoring example](examples/mini.json) gives AP = 11/12 and Q = 1.
-
-The [reference tools](docs/reproduce.md) start from component scores. The [research excerpts](research/README.md) document model internals. Training data, fitted weights, prediction files and the full training pipeline stay outside this repository. See [sources and permissions](NOTICE.md).
+The checks compare both README figures to the same snapshot and validate the model selection tables, file hashes and local links.

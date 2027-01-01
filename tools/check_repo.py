@@ -7,6 +7,11 @@ from pathlib import Path
 import re
 from xml.etree import ElementTree
 
+if __package__:
+    from . import render_ranks
+else:
+    import render_ranks
+
 ROOT = Path(__file__).resolve().parents[1]
 FILES = frozenset("""
 .gitattributes
@@ -16,6 +21,7 @@ NOTICE.md
 README.md
 README.ru.md
 docs/banner.svg
+docs/leaderboard-2027-01-01.csv
 docs/mark.svg
 docs/mechanics/README.md
 docs/mechanics/README.ru.md
@@ -25,6 +31,8 @@ docs/mechanics/interval.svg
 docs/mechanics/opposite.svg
 docs/mechanics/same.svg
 docs/method.md
+docs/ranks.en.svg
+docs/ranks.ru.svg
 docs/reproduce.md
 docs/sources.json
 docs/submission.md
@@ -50,6 +58,7 @@ tests/test_interface.py
 tests/test_reference.py
 tests/test_replay.py
 tools/check_repo.py
+tools/render_ranks.py
 """.split())
 
 
@@ -134,10 +143,17 @@ def check():
     require(digest(record) == sources["release_sha256"], "release digest")
     assemblies = json.loads(record.read_text(encoding="utf-8"))["assemblies"]
     check_submission(assemblies)
-    for doc in ("README.md", "README.ru.md"):
+    ranks = render_ranks.read_ranks()
+    for doc, lang in (("README.md", "en"), ("README.ru.md", "ru")):
         text = (ROOT / doc).read_text(encoding="utf-8")
         require(text.startswith("# ![Startline") and "](docs/banner.svg)" in text, doc)
         require("python -m startline demo" in text, doc)
+        require("python -m startline replay examples/strands.json" in text, doc)
+        chart = f"docs/ranks.{lang}.svg"
+        require(f"]({chart})" in text and f"](docs/{render_ranks.SOURCE.name})" in text, doc)
+        expected = render_ranks.render(ranks, russian=lang == "ru")
+        require((ROOT / chart).read_text(encoding="utf-8") == expected,
+                f"{chart} is stale. Run python tools/render_ranks.py")
         for key, row in assemblies.items():
             a = row["development"]["v21"]
             u = row["development"]["u0"]
@@ -147,7 +163,8 @@ def check():
             for metric in ("ap", "q"):
                 cells += [f"{a[metric]:.6f}", f"{a[metric] - u[metric]:+.6f}"]
             require(text.count("| " + " | ".join(cells) + " |") == 1, doc + " " + key)
-    print(f"PASS: {len(FILES)} files, local links, source digests, release manifest, upload checklist and both result tables")
+    print(f"PASS: {len(FILES)} files, local links, source digests, release manifest, "
+          "upload checklist, README charts and result tables")
 
 
 if __name__ == "__main__":

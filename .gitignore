@@ -10,6 +10,9 @@
 !/docs/*.md
 !/docs/banner.svg
 !/docs/mark.svg
+!/docs/leaderboard-2027-01-01.csv
+!/docs/ranks.en.svg
+!/docs/ranks.ru.svg
 !/docs/mechanics/
 !/docs/mechanics/README.md
 !/docs/mechanics/README.ru.md

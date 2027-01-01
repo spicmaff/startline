@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="368" viewBox="0 0 960 368" role="img" aria-labelledby="title summary">
+<title id="title">Места в публичном рейтинге · 2027-01-01</title>
+<desc id="summary">Startline / CNN / Dinuc. Общий зачёт 51 / 52 / 85. Огнёвка 60 / 59 / 88. Устрица 54 / 52 / 76. Клоп 51 / 54 / 75. Акула 42 / 54 / 73. Осьминог 49 / 50 / 73</desc>
+<rect x="1" y="1" width="958" height="366" rx="14" fill="#f5f8fa" stroke="#cfdae2"/>
+<rect x="12" y="56" width="936" height="48" rx="8" fill="#dbeeea"/>
+<path d="M578 20V346 M688 57V346" stroke="#b3c5ce"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-size="21" fill="#16293a">
+<text x="32" y="37" text-anchor="start" font-weight="bold" fill="#16293a">Места</text>
+<text x="278" y="37" text-anchor="middle" font-weight="bold" fill="#16293a">Startline</text>
+<text x="404" y="37" text-anchor="middle" font-weight="bold" fill="#16293a">CNN</text>
+<text x="516" y="37" text-anchor="middle" font-weight="bold" fill="#16293a">Dinuc</text>
+<text x="760" y="37" text-anchor="middle" font-weight="bold" fill="#16293a">Разница с CNN</text>
+<text x="32" y="87" text-anchor="start" font-weight="bold" fill="#16293a">Общий зачёт</text>
+<text x="278" y="87" text-anchor="middle" font-weight="bold" fill="#006959">51</text>
+<text x="404" y="87" text-anchor="middle" font-weight="bold" fill="#16293a">52</text>
+<text x="516" y="87" text-anchor="middle" font-weight="bold" fill="#16293a">85</text>
+<rect x="688" y="73" width="15" height="14" rx="3" fill="#006959"/>
+<text x="713" y="87" text-anchor="start" font-weight="bold" fill="#006959">+1</text>
+<text x="32" y="137" text-anchor="start" font-weight="normal" fill="#16293a">Огнёвка</text>
+<text x="278" y="137" text-anchor="middle" font-weight="bold" fill="#006959">60</text>
+<text x="404" y="137" text-anchor="middle" font-weight="normal" fill="#16293a">59</text>
+<text x="516" y="137" text-anchor="middle" font-weight="normal" fill="#16293a">88</text>
+<rect x="673" y="123" width="15" height="14" rx="3" fill="#ad421f"/>
+<text x="663" y="137" text-anchor="end" font-weight="bold" fill="#ad421f">-1</text>
+<text x="32" y="187" text-anchor="start" font-weight="normal" fill="#16293a">Устрица</text>
+<text x="278" y="187" text-anchor="middle" font-weight="bold" fill="#006959">54</text>
+<text x="404" y="187" text-anchor="middle" font-weight="normal" fill="#16293a">52</text>
+<text x="516" y="187" text-anchor="middle" font-weight="normal" fill="#16293a">76</text>
+<rect x="657" y="173" width="31" height="14" rx="3" fill="#ad421f"/>
+<text x="647" y="187" text-anchor="end" font-weight="bold" fill="#ad421f">-2</text>
+<text x="32" y="237" text-anchor="start" font-weight="normal" fill="#16293a">Клоп</text>
+<text x="278" y="237" text-anchor="middle" font-weight="bold" fill="#006959">51</text>
+<text x="404" y="237" text-anchor="middle" font-weight="normal" fill="#16293a">54</text>
+<text x="516" y="237" text-anchor="middle" font-weight="normal" fill="#16293a">75</text>
+<rect x="688" y="223" width="46" height="14" rx="3" fill="#006959"/>
+<text x="744" y="237" text-anchor="start" font-weight="bold" fill="#006959">+3</text>
+<text x="32" y="287" text-anchor="start" font-weight="normal" fill="#16293a">Акула</text>
+<text x="278" y="287" text-anchor="middle" font-weight="bold" fill="#006959">42</text>
+<text x="404" y="287" text-anchor="middle" font-weight="normal" fill="#16293a">54</text>
+<text x="516" y="287" text-anchor="middle" font-weight="normal" fill="#16293a">73</text>
+<rect x="688" y="273" width="185" height="14" rx="3" fill="#006959"/>
+<text x="883" y="287" text-anchor="start" font-weight="bold" fill="#006959">+12</text>
+<text x="32" y="337" text-anchor="start" font-weight="normal" fill="#16293a">Осьминог</text>
+<text x="278" y="337" text-anchor="middle" font-weight="bold" fill="#006959">49</text>
+<text x="404" y="337" text-anchor="middle" font-weight="normal" fill="#16293a">50</text>
+<text x="516" y="337" text-anchor="middle" font-weight="normal" fill="#16293a">73</text>
+<rect x="688" y="323" width="15" height="14" rx="3" fill="#006959"/>
+<text x="713" y="337" text-anchor="start" font-weight="bold" fill="#006959">+1</text>
+</g>
+</svg>
